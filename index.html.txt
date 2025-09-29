@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Descubre Piura</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f2f5; padding: 20px; }
+    h1 { color: #2c3e50; text-align: center; }
+    p { text-align: center; }
+    .filtros { text-align: center; margin: 20px 0; }
+    button {
+      background: #3498db; color: white; border: none;
+      padding: 10px 15px; margin: 5px; border-radius: 5px; cursor: pointer;
+    }
+    button:hover { background: #2980b9; }
+    .card {
+      background: white; border-radius: 10px; padding: 15px;
+      margin: 10px auto; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      max-width: 500px;
+    }
+    .hidden { display: none; }
+    iframe { width: 100%; height: 300px; border: none; margin-top: 10px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>✨ Descubre Piura ✨</h1>
+  <p>Recomendaciones según lo que quieras hacer en la ciudad</p>
+
+  <div class="filtros">
+    <button onclick="filtrar('playa')">🌊 Playas</button>
+    <button onclick="filtrar('comida')">🍽️ Comida</button>
+    <button onclick="filtrar('cultura')">🏛️ Cultura</button>
+    <button onclick="filtrar('diversion')">🎉 Diversión</button>
+    <button onclick="filtrar('all')">Mostrar todo</button>
+  </div>
+
+  <div id="lugares">
+    <div class="card" data-cat="playa">
+      🌊 <b>Playa Colán</b> – Arena blanca y mar tranquilo, ideal para familias.
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15933.68185075585!2d-80.9938821!3d-5.2818441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9036ce0cfa9d36ab%3A0xbcaec55db74090c9!2sCol%C3%A1n%2C%20Piura!5e0!3m2!1ses!2spe!4v1696278600000"></iframe>
+    </div>
+    <div class="card" data-cat="playa">
+      🌊 <b>Máncora</b> – La más famosa, con surf, vida nocturna y sol todo el año.
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.672502516391!2d-81.05725402406848!3d-4.103697445993249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9035962fb9f85a1f%3A0xaea6a2c37d1a02df!2sM%C3%A1ncora!5e0!3m2!1ses!2spe!4v1696278700000"></iframe>
+    </div>
+    <div class="card" data-cat="comida">
+      🍽️ <b>Cevichería El Chalán</b> – Reconocida por su ceviche fresco al estilo piurano.
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.604265343299!2d-80.63988932406841!3d-5.193272145942325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x90362d3c7dbba29b%3A0x1f1b1ff717a8a4d1!2sCevicher%C3%ADa%20El%20Chal%C3%A1n!5e0!3m2!1ses!2spe!4v1696278800000"></iframe>
+    </div>
+    <div class="card" data-cat="comida">
+      🍽️ <b>La Tomasita</b> – Platos típicos como seco de cabrito y majado de yuca.
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.610338978882!2d-80.63985422406843!3d-5.183694545937222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x90362d20a39a3bcd%3A0x3a1a3d372fc23ab!2sLa%20Tomasita!5e0!3m2!1ses!2spe!4v1696278900000"></iframe>
+    </div>
+    <div class="card" data-cat="cultura">
+      🏛️ <b>Catedral de Piura</b> – Arquitectura colonial y centro histórico.
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.6090322646237!2d-80.63980892406844!3d-5.185767445938265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x90362d22c48f87a1%3A0x25fc869e0c8c2f1a!2sCatedral%20de%20Piura!5e0!3m2!1ses!2spe!4v1696279000000"></iframe>
+    </div>
+    <div class="card" data-cat="cultura">
+      🏛️ <b>Museo Municipal Vicús</b> – Exposición de la cultura Vicús y cerámica ancestral.
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.6013694964046!2d-80.63988102406846!3d-5.196656445943298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x90362d207e8df1dd%3A0x2c832c1b8c430bb5!2sMuseo%20Municipal%20Vic%C3%BAs!5e0!3m2!1ses!2spe!4v1696279100000"></iframe>
+    </div>
+    <div class="card" data-cat="diversion">
+      🎉 <b>Boulevard de Piura</b> – Bares, discotecas y vida nocturna.
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.6080051878684!2d-80.63981302406844!3d-5.187452445938708!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x90362d228f9de8b7%3A0xf3a9a1df16c9a2a!2sBoulevard%20de%20Piura!5e0!3m2!1ses!2spe!4v1696279200000"></iframe>
+    </div>
+    <div class="card" data-cat="diversion">
+      🎉 <b>Open Plaza Piura</b> – Centro comercial con cine, tiendas y restaurantes.
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.609123456292!2d-80.63989002406844!3d-5.185900445938291!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x90362d201234567%3A0xabcdef1234567890!2sOpen%20Plaza%20Piura!5e0!3m2!1ses!2spe!4v1696279300000"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function filtrar(categoria) {
+      document.querySelectorAll(".card").forEach(card => {
+        if (categoria === "all") {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.toggle("hidden", card.dataset.cat !== categoria);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
